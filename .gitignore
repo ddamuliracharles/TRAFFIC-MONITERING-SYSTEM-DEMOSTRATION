@@ -1,0 +1,56 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / frontend build
+node_modules/
+web-gis/dist/
+web-gis/.vite/
+*.local
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# GIS / data caches and large downloads (keep seed SQL and committed geojson only)
+infrastructure/init-db/cache/
+*.pbf
+*.osm.pbf
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Logs and temp
+*.log
+logs/
+tmp/
+temp/
+
+# Docker volumes (if created locally)
+postgres-data/
+minio-data/
