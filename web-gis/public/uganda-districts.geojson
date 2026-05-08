@@ -1,0 +1,70 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b0000000-0000-0000-0000-000000000001",
+        "name": "Kampala",
+        "district_code": "KLA",
+        "region_id": "a0000000-0000-0000-0000-000000000005"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[32.52, 0.22], [32.68, 0.22], [32.68, 0.45], [32.52, 0.45], [32.52, 0.22]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b0000000-0000-0000-0000-000000000002",
+        "name": "Central Region",
+        "district_code": "CEN",
+        "region_id": "a0000000-0000-0000-0000-000000000001"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[31.0, -0.8], [33.2, -0.8], [33.2, 1.8], [31.0, 1.8], [31.0, -0.8]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b0000000-0000-0000-0000-000000000021",
+        "name": "Eastern Region",
+        "district_code": "EST",
+        "region_id": "a0000000-0000-0000-0000-000000000002"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[33.2, -0.5], [35.0, -0.5], [35.0, 3.8], [33.2, 3.8], [33.2, -0.5]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b0000000-0000-0000-0000-000000000041",
+        "name": "Northern Region",
+        "district_code": "NTH",
+        "region_id": "a0000000-0000-0000-0000-000000000003"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[29.2, 1.8], [33.2, 1.8], [33.2, 4.2], [29.2, 4.2], [29.2, 1.8]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b0000000-0000-0000-0000-000000000068",
+        "name": "Western Region",
+        "district_code": "WST",
+        "region_id": "a0000000-0000-0000-0000-000000000004"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[29.2, -1.5], [31.0, -1.5], [31.0, 1.8], [29.2, 1.8], [29.2, -1.5]]]
+      }
+    }
+  ]
+}

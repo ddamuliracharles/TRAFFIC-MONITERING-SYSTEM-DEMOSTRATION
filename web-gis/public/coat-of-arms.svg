@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" fill="none">
+  <!-- Shield shape -->
+  <path d="M50 8 L92 28 L92 58 Q92 95 50 112 Q8 95 8 58 L8 28 Z" fill="#1A5C2A" stroke="#1A1A1A" stroke-width="1.5"/>
+  <!-- Inner shield -->
+  <path d="M50 18 L84 34 L84 56 Q84 88 50 102 Q16 88 16 56 L16 34 Z" fill="#F5F6F0" stroke="#1A5C2A" stroke-width="1"/>
+  <!-- Crowned crane silhouette -->
+  <ellipse cx="50" cy="58" rx="18" ry="14" fill="#2D3748"/>
+  <path d="M38 44 Q50 32 62 44" stroke="#B8940A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="50" y="62" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="#1A5C2A">UG</text>
+</svg>
