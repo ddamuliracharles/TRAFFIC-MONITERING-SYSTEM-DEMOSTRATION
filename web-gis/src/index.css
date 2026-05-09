@@ -1,0 +1,188 @@
+/* UGIS — Government of Uganda visual identity */
+/* Official flag stripe pattern, coat of arms, institutional color system */
+
+:root {
+  /* Uganda flag & identity */
+  --ug-black: #1A1A1A;
+  --ug-yellow: #FCDC04;
+  --ug-red: #C8102E;
+  --ug-green: #1A5C2A;
+  --ug-green-dark: #154D22;
+  --ug-green-light: #E8F5EC;
+  --ug-gold: #FCDC04;
+  --ug-gold-muted: #B8940A;
+  --ug-navy: #0A1F44;
+
+  /* UI palette */
+  --primary: #1A5C2A;
+  --primary-dark: #154D22;
+  --primary-soft: #E8F5EC;
+  --accent: #C8102E;
+  --accent-soft: #FDF0F2;
+
+  --page-bg: #F5F6F0;
+  --card-bg: #FFFFFF;
+  --card-border: #DDE3D8;
+  --white: #FFFFFF;
+
+  --text-primary: #1A1A2E;
+  --text-secondary: #2D3748;
+  --text-muted: #4A5568;
+  --text-dim: #718096;
+
+  /* PCI & status */
+  --good: #1A5C2A;
+  --fair: #B8940A;
+  --poor: #C8102E;
+  --very-poor: #7B0020;
+
+  /* Region colors (Uganda) */
+  --region-central: #1A5C2A;
+  --region-eastern: #B8940A;
+  --region-northern: #C8102E;
+  --region-western: #0A4A8C;
+
+  /* Legacy / aliases */
+  --bg-page: var(--page-bg);
+  --bg-deep: var(--ug-navy);
+  --bg-card: var(--card-bg);
+  --bg-elevated: var(--card-bg);
+  --bg-panel: var(--card-bg);
+  --bg-filter: var(--ug-green-dark);
+  --accent-hover: var(--primary-dark);
+  --text: var(--text-primary);
+  --border: var(--card-border);
+  --border-strong: #DDE1E7;
+  --border-subtle: var(--card-border);
+  --radius: 8px;
+  --radius-sm: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans', 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  background: var(--page-bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100%;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.font-serif {
+  font-family: 'Merriweather', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'Source Code Pro', Consolas, monospace;
+}
+
+/* MapLibre popup */
+.maplibregl-popup-content {
+  padding: 12px 16px;
+  min-width: 200px;
+  max-width: 320px;
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  font-family: 'Noto Sans', system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.maplibregl-popup-close-button {
+  font-size: 18px;
+  padding: 4px 8px;
+  color: var(--text-muted);
+}
+
+.maplibregl-popup-close-button:hover {
+  color: var(--text-primary);
+}
+
+.maplibregl-ctrl-group,
+.maplibregl-ctrl-bottom-left,
+.maplibregl-ctrl-scale {
+  display: none;
+}
+
+/* Bark cloth / flag-color decorative rule below page titles */
+.pageHeaderRule {
+  width: 100%;
+  height: 6px;
+  margin: 0 0 24px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #1A5C2A 0px,
+    #1A5C2A 8px,
+    #FCDC04 8px,
+    #FCDC04 12px,
+    #C8102E 12px,
+    #C8102E 16px,
+    #1A5C2A 16px,
+    #1A5C2A 24px
+  );
+  opacity: 0.6;
+}
+
+/* Print & PDF report header — flag stripe + coat of arms for official documents */
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-report-header {
+    display: block !important;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #1A1A1A;
+  }
+  .print-report-header .flag-stripe-print {
+    height: 12px;
+    background: linear-gradient(to bottom, #1A1A1A 0, #1A1A1A 4px, #FCDC04 4px, #FCDC04 8px, #C8102E 8px, #C8102E 12px);
+  }
+}
+
+/* Optional: report header component for PDF generation */
+.report-header-ug {
+  text-align: center;
+  padding: 24px 0;
+}
+.report-header-ug .report-title { font-family: Merriweather, serif; font-size: 18px; font-weight: 700; color: #1A1A2E; margin: 8px 0; }
+.report-header-ug .report-meta { font-size: 12px; color: #4A5568; }
+
+/* Styled scrollbars — Webkit */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 92, 42, 0.4);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 92, 42, 0.7);
+}
