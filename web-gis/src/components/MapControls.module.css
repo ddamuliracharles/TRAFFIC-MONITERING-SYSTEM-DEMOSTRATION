@@ -1,0 +1,130 @@
+.zoomGroup {
+  position: absolute;
+  right: 16px;
+  bottom: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 99;
+}
+
+.zoomBtn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: var(--bg-panel, rgba(10, 22, 40, 0.92));
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  color: var(--text, #FFFFFF);
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.zoomBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.toolGroup {
+  position: absolute;
+  right: 16px;
+  bottom: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 99;
+}
+
+.toolBtn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: var(--bg-panel, rgba(10, 22, 40, 0.92));
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  color: var(--text, #FFFFFF);
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.toolBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.scaleBar {
+  position: absolute;
+  left: 16px;
+  bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 99;
+}
+
+.scaleLine {
+  width: 80px;
+  height: 2px;
+  background: var(--text, #FFFFFF);
+  opacity: 0.9;
+}
+
+.scaleText {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--text, #FFFFFF);
+  opacity: 0.9;
+}
+
+.coordsPill {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 6px 10px;
+  background: var(--bg-panel, rgba(10, 22, 40, 0.92));
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: 8px;
+  color: var(--text, #FFFFFF);
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  cursor: pointer;
+  z-index: 99;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.coordsPill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 60px;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.85);
+  color: var(--text, #FFFFFF);
+  font-size: 13px;
+  border-radius: 8px;
+  z-index: 1000;
+  animation: toastIn 0.2s ease;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
