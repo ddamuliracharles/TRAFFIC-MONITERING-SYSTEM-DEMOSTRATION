@@ -1,0 +1,129 @@
+/* Geographic filter bar — 36px, compact dropdowns. */
+.wrap {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  height: 36px;
+  background: var(--ug-green-dark, #154D22);
+  border-bottom: none;
+  min-height: 36px;
+  flex-shrink: 0;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.labelText {
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.select {
+  height: 28px;
+  min-width: 100px;
+  padding: 0 24px 0 6px;
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-family: inherit;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.9)' d='M2.5 4.5L6 8l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  transition: border-color 0.2s ease;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--ug-gold, #FCDC04);
+}
+
+.select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.selectActive {
+  border-bottom-color: var(--ug-gold, #FCDC04);
+}
+
+.clearBtn {
+  height: 28px;
+  padding: 0 8px;
+  margin-left: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.clearBtn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.breadcrumb {
+  margin-left: auto;
+  font-size: 12px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+
+.breadcrumbEmpty {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.error {
+  font-size: 11px;
+  color: #fbb;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.code {
+  font-size: 10px;
+  font-family: 'Source Code Pro', Consolas, monospace;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+@media (max-width: 1024px) {
+  .wrap {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 36px;
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  .select {
+    min-width: 90px;
+  }
+
+  .breadcrumb {
+    flex-basis: 100%;
+    margin-left: 0;
+    margin-top: 4px;
+  }
+}
