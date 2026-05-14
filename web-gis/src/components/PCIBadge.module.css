@@ -1,0 +1,72 @@
+/* Government of Uganda — PCI condition badges (universal) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 24px;
+  gap: 6px;
+}
+
+.badge[data-band="good"] {
+  background: var(--primary-soft, #E8F4EE);
+  color: var(--good, #006B3F);
+}
+
+.badge[data-band="good"]::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge[data-band="fair"] {
+  background: var(--gold-soft, #FFFBEB);
+  color: var(--fair, #B8860B);
+}
+
+.badge[data-band="fair"]::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge[data-band="poor"] {
+  background: var(--accent-soft, #FDF0F2);
+  color: var(--poor, #C8102E);
+}
+
+.badge[data-band="poor"]::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge[data-band="very-poor"] {
+  background: #F9E5E8;
+  color: var(--very-poor, #7B0020);
+}
+
+.badge[data-band="very-poor"]::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge[data-band="none"] {
+  background: var(--page-bg);
+  color: var(--text-muted);
+}
+
+.badge[data-band="none"]::before {
+  display: none;
+}
