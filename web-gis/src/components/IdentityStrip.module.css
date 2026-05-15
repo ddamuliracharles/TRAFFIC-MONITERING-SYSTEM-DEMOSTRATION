@@ -1,0 +1,53 @@
+/* Flag stripe — 12px total (4+4+4). Coat of arms 32px circle, fits within stripe. */
+.strip {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  flex-shrink: 0;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+}
+
+.layerBlack {
+  height: 4px;
+  background: #1A1A1A;
+}
+
+.layerYellow {
+  height: 4px;
+  background: #FCDC04;
+}
+
+.layerRed {
+  height: 4px;
+  background: #C8102E;
+}
+
+.crestWrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.crestCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.crestImg {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
