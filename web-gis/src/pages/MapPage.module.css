@@ -1,0 +1,34 @@
+.mapPage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mapTopBar {
+  flex-shrink: 0;
+  height: 36px;
+  z-index: 1001;
+  border-top: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+.mapWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mapContainer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .filterRow {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
