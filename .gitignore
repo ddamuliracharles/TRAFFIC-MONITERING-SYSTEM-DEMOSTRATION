@@ -1,3 +1,10 @@
+# Documentation (local only — not pushed)
+docs/
+UGIS_Proposal_Document.md
+Uganda_Infrastructure_GIS_Project.md
+*.md
+!README.md
+
 # Secrets and local environment
 .env
 .env.*
