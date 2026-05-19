@@ -1,6 +1,26 @@
 # Uganda Infrastructure GIS (UGIS)
 
-National-scale GIS for roads and railways asset management in Uganda. Phase 1 delivers a public-facing map with the road and rail network, filterable by district.
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![PostGIS](https://img.shields.io/badge/PostGIS-336791?style=flat&logo=postgresql&logoColor=white)](https://postgis.net/)
+[![React](https://img.shields.io/badge/React-MapLibre-61dafb)](https://maplibre.org/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker&logoColor=white)](https://www.docker.com/)
+
+National-scale **GIS for roads and railways** in Uganda — built for infrastructure monitoring, district-level filtering, and asset inspection. Phase 1 ships a public web map with road/rail networks, segment detail popups, and PostGIS-backed APIs suitable for traffic and transport planning demos.
+
+**Star this repo** if you work in GIS, civil engineering, or smart mobility — it helps the project reach 16+ stars and more contributors.
+
+## Why this project?
+
+- **Real stack:** FastAPI + async SQLAlchemy + PostGIS, not a static GeoJSON demo
+- **Vector tiles:** Martin tile server for performant road/rail layers
+- **District workflows:** Filter assets by administrative boundary and inspect segment metadata
+- **Docker-first:** One compose file for PostGIS, Redis, MinIO, Martin, API, and web app
+
+## Demo flow
+
+1. Start stack → run migrations → load seed SQL  
+2. Open the map → pick a district → click a road or rail segment for attributes  
+3. Use OpenAPI docs at `/docs` for roads, districts, railways, and health checks  
 
 ## Quick start (Docker)
 
@@ -21,16 +41,20 @@ National-scale GIS for roads and railways asset management in Uganda. Phase 1 de
    alembic upgrade head
    ```
 
-   (On Unix: `export DATABASE_URL=postgresql+asyncpg://ugis:ugis_dev_password@localhost:5432/ugis`)
+   On Unix/macOS:
 
-3. **Load seed data** (optional: sample region, district, roads, railway)
+   ```bash
+   export DATABASE_URL=postgresql+asyncpg://ugis:ugis_dev_password@localhost:5432/ugis
+   ```
+
+3. **Load seed data** (sample region, district, roads, railway)
 
    ```bash
    docker exec -i ugis-postgis psql -U ugis -d ugis -f - < infrastructure/init-db/02_seed_admin_boundaries.sql
    docker exec -i ugis-postgis psql -U ugis -d ugis -f - < infrastructure/init-db/03_seed_sample_roads_rail.sql
    ```
 
-   Or from PowerShell:
+   PowerShell:
 
    ```powershell
    Get-Content infrastructure\init-db\02_seed_admin_boundaries.sql | docker exec -i ugis-postgis psql -U ugis -d ugis
@@ -49,60 +73,69 @@ National-scale GIS for roads and railways asset management in Uganda. Phase 1 de
    ```bash
    cd web-gis
    cp .env.example .env
-   # Edit .env and set VITE_MAPBOX_TOKEN (get one at https://account.mapbox.com/)
+   # Set VITE_MAPBOX_TOKEN (https://account.mapbox.com/) or MapLibre-compatible token
    npm install
    npm run dev
    ```
 
-   Open http://localhost:5173. Use the district filter and click road/rail segments for details.
+   Open http://localhost:5173 — use the district filter and click segments for details.
 
-## No districts or roads on the map?
-
-The map loads roads, railways, and districts from the **backend API**, which reads from **PostgreSQL + PostGIS**. If you see an empty map or "No data — start backend and DB" in the header:
-
-1. **Start PostgreSQL with PostGIS** (e.g. via Docker: `docker compose -f infrastructure/docker-compose.yml up -d postgis`).
-2. **Run migrations** so the tables exist: from `backend`, set `DATABASE_URL` and run `alembic upgrade head`.
-3. **Load seed data** so there is something to show: run the SQL in `infrastructure/init-db/02_seed_admin_boundaries.sql` and `03_seed_sample_roads_rail.sql` against the database (see `infrastructure/init-db/README.md`).
-4. **Start the backend**: `cd backend` then `uvicorn app.main:app --reload --port 8000`.
-5. **Point the frontend at the API**: in `web-gis`, set `VITE_API_URL=http://localhost:8000` (in `.env` or when running `npm run dev`).
-
-Then refresh the map. You should see the Uganda outline, sample roads and railway near Kampala, and one district (Kampala) in the dropdown.
-
-## Running everything with Docker Compose
+## Full stack with Compose
 
 ```bash
-# Build and start all services (backend, web-gis, postgis, redis, minio, martin)
 docker compose -f infrastructure/docker-compose.yml up -d --build
 ```
 
-Then run migrations and seed (steps 2–3 above) against the `postgis` service. The API will be at http://localhost:8000 and the map at http://localhost:5173. Set `VITE_MAPBOX_TOKEN` in `web-gis/.env` or in the environment for the `web-gis` service.
+Then run migrations and seed (steps 2–3) against the `postgis` service. API: http://localhost:8000 · Map: http://localhost:5173
+
+## Troubleshooting: empty map?
+
+The map reads from **PostgreSQL + PostGIS** via the backend API.
+
+1. Start PostGIS (`docker compose ... up -d postgis`)
+2. `alembic upgrade head` from `backend/`
+3. Run seed SQL in `infrastructure/init-db/`
+4. Start API on port 8000
+5. Set `VITE_API_URL=http://localhost:8000` in `web-gis/.env`
+
+Refresh — you should see Uganda outline, sample Kampala roads/rail, and Kampala in the district dropdown.
 
 ## Project layout
 
-- **backend/** — FastAPI app: roads and districts API, health, PostGIS.
-- **web-gis/** — React + Mapbox GL JS: map, road/railway layers, district filter, segment popups.
-- **infrastructure/** — Docker Compose (PostGIS, Redis, MinIO, Martin tile server), init SQL and seed scripts.
-- **Uganda_Infrastructure_GIS_Project.md** — Full project specification.
+| Path | Role |
+|------|------|
+| `backend/` | FastAPI: roads, districts, railways, health; PostGIS models |
+| `web-gis/` | React + MapLibre/Mapbox: layers, filters, popups |
+| `infrastructure/` | Docker Compose, init SQL, OSM import helpers |
 
-## API
+## API (local)
 
-- **Docs:** http://localhost:8000/docs
-- **Health:** GET /health, GET /api/v1/health
-- **Regions:** GET /api/v1/regions (administrative hierarchy §3)
-- **Roads:** GET /api/v1/roads, GET /api/v1/roads/{segment_id}
-- **Districts:** GET /api/v1/districts, GET /api/v1/districts/{id}, GET /api/v1/districts/{id}/roads, GET /api/v1/districts/{id}/statistics
-- **Railways:** GET /api/v1/railways
+- **Docs:** http://localhost:8000/docs  
+- **Health:** `GET /health`, `GET /api/v1/health`  
+- **Regions / districts / roads / railways:** `/api/v1/*`  
 
 ## Vector tiles
 
-Martin serves PostGIS tables as vector tiles at http://localhost:3000 (when running). Layers: `road_segments`, `railway_segments`. The web app uses these for the base map and falls back to district roads from the API when a district is selected.
+Martin serves PostGIS tables at http://localhost:3000 when running (`road_segments`, `railway_segments`).
 
 ## Data import
 
-- **Admin boundaries:** See `infrastructure/init-db/README.md`. UBOS shapefiles can be loaded with `ogr2ogr` or similar into the admin tables.
-- **OSM roads:** Use `infrastructure/init-db/import_osm_roads.py` with a GeoJSON export (e.g. from GeoFabrik Uganda). Requires `geopandas` and `psycopg2-binary`.
+- Admin boundaries: `infrastructure/init-db/README.md`  
+- OSM roads: `infrastructure/init-db/import_osm_roads.py` (GeoJSON from GeoFabrik Uganda, etc.)
 
 ## Environment
 
-- **Backend:** Copy `backend/.env.example` to `backend/.env`.
-- **Web GIS:** Copy `web-gis/.env.example` to `web-gis/.env` and set `VITE_MAPBOX_TOKEN`.
+- `backend/.env` from `backend/.env.example`  
+- `web-gis/.env` from `web-gis/.env.example` (`VITE_MAPBOX_TOKEN`, `VITE_API_URL`)
+
+## Related repo
+
+School operations and finance: [SchoolFinanceManagementSystem](https://github.com/ddamuliracharles/SchoolFinanceManagementSystem)
+
+## Author
+
+**Charles Damulira** — [GitHub @ddamuliracharles](https://github.com/ddamuliracharles)
+
+## Contributing
+
+Open an issue for bugs or feature ideas. Pull requests with tests or sample data improvements are especially welcome.
